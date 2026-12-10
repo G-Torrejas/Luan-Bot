@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Tank Warfare">
+  <!-- fondo de arena como el juego -->
+  <rect width="512" height="512" fill="#263322"/>
+  <g stroke="#31422c" stroke-width="2">
+    <path d="M0 128H512M0 256H512M0 384H512M128 0V512M256 0V512M384 0V512"/>
+  </g>
+  <!-- pared central -->
+  <rect x="226" y="150" width="60" height="212" fill="#536348" stroke="#829274" stroke-width="3"/>
+
+  <!-- tanque verde (izquierda, apunta a la derecha) -->
+  <g transform="translate(120 256)">
+    <rect x="-62" y="-72" width="124" height="144" fill="#101510"/>
+    <rect x="-43" y="-56" width="86" height="112" fill="#62d64b" stroke="#101510" stroke-width="7"/>
+    <rect x="-24" y="-26" width="48" height="52" fill="#62d64b"/>
+    <rect x="0" y="-10" width="92" height="20" fill="#d7e2d0"/>
+  </g>
+
+  <!-- tanque rojo (derecha, apunta a la izquierda) -->
+  <g transform="translate(392 256) rotate(180)">
+    <rect x="-62" y="-72" width="124" height="144" fill="#101510"/>
+    <rect x="-43" y="-56" width="86" height="112" fill="#e36b61" stroke="#101510" stroke-width="7"/>
+    <rect x="-24" y="-26" width="48" height="52" fill="#e36b61"/>
+    <rect x="0" y="-10" width="92" height="20" fill="#d7e2d0"/>
+  </g>
+</svg>

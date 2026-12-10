@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2048 · G-Games</title>
+  <link rel="icon" type="image/svg+xml" href="../../imagenes/cubo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="volver" href="../../index.html">← Mis juegos</a>
+
+  <div id="hud">
+    <div>Puntos <b id="sc">0</b></div>
+    <div>🏆 <b id="bs">0</b></div>
+    <button id="reiniciar">↻ Reiniciar</button>
+  </div>
+
+  <div id="caja">
+    <div id="tab"></div>
+    <div id="velo" hidden>
+      <h2 id="titulo"></h2>
+      <p id="detalle"></p>
+      <div class="botones">
+        <button id="seguir" hidden>Seguir jugando</button>
+        <button id="otra">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <p id="hint"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>

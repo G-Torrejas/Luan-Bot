@@ -1,0 +1,26 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$roomCode": {
+        ".read": "auth != null",
+        ".write": "auth != null && !data.exists() && newData.child('hostUid').val() === auth.uid && newData.child('players').child('seat1').child('uid').val() === auth.uid && (newData.child('mode').val() === '1v1' || newData.child('mode').val() === '2v2')",
+        ".validate": "newData.hasChildren(['hostUid','hostName','mode','hostColor','status','createdAt','players']) && newData.child('hostName').isString() && newData.child('hostName').val().length >= 2 && newData.child('hostName').val().length <= 18 && newData.child('status').val() === 'waiting' && newData.child('players').hasChildren(['seat1'])",
+        "players": {
+          "$seat": {
+            ".write": "auth != null && ((($seat === 'seat2' && !data.exists() && root.child('rooms').child($roomCode).child('status').val() === 'waiting') || (($seat === 'seat3' || $seat === 'seat4') && !data.exists() && root.child('rooms').child($roomCode).child('status').val() === 'waiting' && root.child('rooms').child($roomCode).child('mode').val() === '2v2')) || (data.exists() && !newData.exists() && data.child('uid').val() === auth.uid))",
+            ".validate": "($seat === 'seat1' || $seat === 'seat2' || $seat === 'seat3' || $seat === 'seat4') && newData.hasChildren(['uid','name','joinedAt','team']) && newData.child('uid').val() === auth.uid && newData.child('name').isString() && newData.child('name').val().length >= 2 && newData.child('name').val().length <= 18 && (newData.child('team').val() === 'white' || newData.child('team').val() === 'black') && (($seat !== 'seat3' && $seat !== 'seat4') || root.child('rooms').child($roomCode).child('mode').val() === '2v2')"
+          }
+        },
+        "game": {
+          ".write": "auth != null && ((!data.exists() && root.child('rooms').child($roomCode).child('hostUid').val() === auth.uid && root.child('rooms').child($roomCode).child('status').val() === 'waiting') || (data.exists() && root.child('rooms').child($roomCode).child('status').val() === 'starting' && data.child('turnUid').val() === auth.uid)) && (newData.child('turnUid').val() === root.child('rooms').child($roomCode).child('players').child('seat1').child('uid').val() || newData.child('turnUid').val() === root.child('rooms').child($roomCode).child('players').child('seat2').child('uid').val() || newData.child('turnUid').val() === root.child('rooms').child($roomCode).child('players').child('seat3').child('uid').val() || newData.child('turnUid').val() === root.child('rooms').child($roomCode).child('players').child('seat4').child('uid').val())",
+          ".validate": "newData.hasChildren(['fen','pgn','turnSeat','turnUid','turnOrder','moveCount','lastMove','result','updatedAt','startedAt']) && newData.child('fen').isString() && newData.child('pgn').isString() && (newData.child('turnSeat').val() === 'seat1' || newData.child('turnSeat').val() === 'seat2' || newData.child('turnSeat').val() === 'seat3' || newData.child('turnSeat').val() === 'seat4') && newData.child('turnUid').isString() && newData.child('turnOrder').hasChildren() && newData.child('moveCount').isNumber() && newData.child('result').isString() && newData.child('updatedAt').isNumber() && newData.child('startedAt').isNumber()"
+        },
+        "status": {
+          ".write": "auth != null && root.child('rooms').child($roomCode).child('hostUid').val() === auth.uid && data.val() === 'waiting' && (newData.val() === 'starting' || newData.val() === 'closed')"
+        }
+      }
+    }
+  }
+}

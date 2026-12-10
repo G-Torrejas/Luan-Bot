@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1b211b">
+  <title>Código G | Codificador de texto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Código G, inicio">
+      <span class="brand-mark">G</span>
+      <span>Código G</span>
+    </a>
+    <a class="back-home" href="../../index.html">← Volver a G-Web</a>
+    <span class="version">VERSIÓN 2.0</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">SISTEMA DE CODIFICACIÓN</p>
+      <h1>Convierte tus mensajes</h1>
+      <p class="subtitle">Escribe un texto y transfórmalo al Código G, o descifra un código para volver a leer el mensaje.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-view="converter" type="button">Convertidor</button>
+      <button class="tab" data-view="alphabet" type="button">Ver alfabeto</button>
+    </nav>
+
+    <section id="converter" class="view active">
+      <div class="converter-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <span class="step">01</span>
+              <h2>Texto normal</h2>
+            </div>
+            <span class="tag">A → G</span>
+          </div>
+          <label for="plainInput">Escribe o pega tu mensaje</label>
+          <textarea id="plainInput" placeholder="Ejemplo: HOLA MUNDO" spellcheck="false"></textarea>
+          <div class="actions">
+            <button id="encodeBtn" class="button primary" type="button">Convertir a Código G</button>
+            <button id="pastePlain" class="button secondary" type="button">Pegar</button>
+            <button id="copyPlain" class="button secondary" type="button">Copiar texto</button>
+            <button id="clearPlain" class="button ghost" type="button">Limpiar</button>
+          </div>
+          <div class="result-wrap">
+            <div class="result-label">Resultado en Código G</div>
+            <output id="codeOutput" class="result" aria-live="polite">Aquí aparecerá tu código</output>
+            <button id="copyCode" class="button copy-result" type="button">Copiar código</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <span class="step">02</span>
+              <h2>Código G</h2>
+            </div>
+            <span class="tag">G → A</span>
+          </div>
+          <label for="codeInput">Escribe o pega tu código</label>
+          <textarea id="codeInput" placeholder="Ejemplo: G8GA6GA3G1" spellcheck="false"></textarea>
+          <div class="actions">
+            <button id="decodeBtn" class="button primary" type="button">Convertir a texto</button>
+            <button id="pasteCode" class="button secondary" type="button">Pegar</button>
+            <button id="copyCodeInput" class="button secondary" type="button">Copiar código</button>
+            <button id="clearCode" class="button ghost" type="button">Limpiar</button>
+          </div>
+          <div class="result-wrap">
+            <div class="result-label">Texto descifrado</div>
+            <output id="textOutput" class="result" aria-live="polite">Aquí aparecerá tu texto</output>
+            <button id="copyText" class="button copy-result" type="button">Copiar texto</button>
+          </div>
+        </article>
+      </div>
+      <p class="hint"><strong>Consejo:</strong> puedes escribir los códigos seguidos, sin guiones. Usa espacios para separar palabras. Ejemplo: <code>G8GA6GA3G1</code> = HOLA.</p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="alphabet" class="view">
+      <div class="panel alphabet-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="step">03</span>
+            <h2>Alfabeto oficial</h2>
+          </div>
+          <span class="tag">27 letras</span>
+        </div>
+        <p class="alphabet-description">Cada letra tiene un código único. El sistema utiliza tres grupos: G, GA y GAC.</p>
+        <div class="legend">
+          <span><i class="dot dot-one"></i> G1–G9 · 1 al 9</span>
+          <span><i class="dot dot-two"></i> GA1–GA9 · 10 al 18</span>
+          <span><i class="dot dot-three"></i> GAC1–GAC9 · 19 al 27</span>
+        </div>
+        <div id="alphabetGrid" class="alphabet-grid"></div>
+        <div class="rules">
+          <h3>Reglas del Código G</h3>
+          <ul>
+            <li><strong>G</strong> representa las letras A–I.</li>
+            <li><strong>GA</strong> representa las letras J–Q, incluida la Ñ.</li>
+            <li><strong>GAC</strong> representa las letras R–Z.</li>
+            <li>Los códigos se escriben unidos, sin guiones.</li>
+            <li>Se deja un espacio entre cada palabra.</li>
+          </ul>
+          <div class="example"><span>Ejemplo</span><strong>HOLA → G8GA6GA3G1</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Código G · Alfabeto español de 27 letras</p>
+      <p class="footer-note">Este es un código de sustitución para aprender y compartir mensajes; no es un cifrado de seguridad.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

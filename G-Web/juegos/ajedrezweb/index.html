@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>Ajedrez Web</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main id="app">
+    <section id="home" class="screen home-screen">
+      <div class="home-card">
+        <div class="pawn-watermark" aria-hidden="true">♟</div>
+        <header class="brand"><span class="brand-icon">♜</span><span>Ajedrez <b>Web</b></span></header>
+        <div class="home-content">
+          <div class="home-copy">
+            <p class="eyebrow">ESTRATEGIA · PRECISIÓN · INTUICIÓN</p>
+            <h1>Ajedrez Web</h1>
+            <p class="intro">Cada movimiento cuenta. Prepara tu partida y demuestra tu estrategia.</p>
+            <div class="menu-actions">
+              <button class="main-button" id="open-bot">Jugar con PC <span>↗</span></button>
+              <button class="secondary-button" id="open-local">Local <span>♟</span></button>
+              <button class="secondary-button" id="open-multiplayer" type="button">Multijugador <span>⌁</span></button>
+              <p id="firebase-status" class="firebase-status" role="status" aria-live="polite"></p>
+              <a class="home-return" href="../../index.html">← Salir a la página principal</a>
+            </div>
+          </div>
+          <div class="home-pawn" aria-hidden="true"><span>♟</span></div>
+        </div>
+        <footer class="home-footer"><span>G-WEB · JUEGOS</span><span>PIENSA ANTES DE MOVER</span></footer>
+      </div>
+    </section>
+
+
+    <section id="multiplayer" class="screen multiplayer-screen hidden">
+      <button class="back-link" id="mp-home">← Volver al menú principal</button>
+      <div class="setup-card mp-card">
+        <p class="eyebrow">AJEDREZ ONLINE</p><h2>Multijugador</h2>
+        <div id="mp-register" class="mp-panel hidden"><p class="mp-description">Antes de jugar, elige el nombre que verán los demás participantes.</p><div class="field"><label for="mp-player-name">Tu nombre</label><input id="mp-player-name" maxlength="18" autocomplete="nickname" placeholder="Escribe tu nombre"></div><button class="main-button start-button" id="mp-save-name">Continuar <span>→</span></button></div>
+        <div id="mp-menu" class="mp-panel hidden"><p class="mp-welcome">Hola, <strong id="mp-name-display"></strong></p><button class="main-button mp-action" id="mp-create">Crear sala <span>＋</span></button><button class="secondary-button mp-action" id="mp-join-open">Unirse a sala <span>⌁</span></button></div>
+        <div id="mp-create-form" class="mp-panel hidden"><div class="field"><label class="field-label">Modalidad</label><div class="choice-grid two" id="mp-mode"><button class="choice selected" data-value="1v1">1 vs 1</button><button class="choice" data-value="2v2">2 vs 2</button></div></div><div class="field"><label class="field-label">Color del anfitrión</label><div class="choice-grid three" id="mp-color"><button class="choice" data-value="white">Blancas</button><button class="choice" data-value="black">Negras</button><button class="choice selected" data-value="random">Aleatorio</button></div></div><button class="main-button start-button" id="mp-create-confirm">Crear sala privada <span>→</span></button></div>
+        <div id="mp-join-form" class="mp-panel hidden"><div class="field"><label for="mp-room-code">Código de sala</label><input id="mp-room-code" maxlength="8" autocapitalize="characters" autocomplete="off" placeholder="Ej. K7M4Q9TX"></div><button class="main-button start-button" id="mp-join-confirm">Entrar a la sala <span>→</span></button></div>
+        <div id="mp-lobby" class="mp-panel hidden"><div class="room-code-card"><span class="field-label">CÓDIGO DE SALA</span><strong id="mp-code-display">--------</strong><button class="secondary-button" id="mp-copy-code">Copiar código</button></div><p class="mp-description" id="mp-room-description">Esperando jugadores…</p><div class="lobby-heading"><strong>Jugadores</strong><span id="mp-player-count">1/2</span></div><div id="mp-player-list" class="mp-player-list"></div><p id="mp-lobby-status" class="mp-feedback" role="status" aria-live="polite"></p><button class="main-button start-button hidden" id="mp-start">Iniciar partida <span>→</span></button><button class="secondary-button mp-action" id="mp-leave">Salir de la sala</button></div>
+        <p id="mp-feedback" class="mp-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="setup" class="screen setup-screen hidden">
+      <button class="back-link" id="back-home">← Volver al menú</button>
+      <div class="setup-card">
+        <p class="eyebrow" id="setup-eyebrow">PREPARA TU PARTIDA</p>
+        <h2 id="setup-title">Jugar con PC</h2>
+        <div id="bot-options">
+          <label class="field-label">Dificultad del bot</label>
+          <div class="choice-grid" id="difficulty">
+            <button class="choice selected" data-value="easy">Fácil</button>
+            <button class="choice" data-value="normal">Normal</button>
+            <button class="choice" data-value="hard">Difícil</button>
+            <button class="choice" data-value="expert">Experto</button>
+          </div>
+        </div>
+        <div class="setup-grid">
+          <div class="field">
+            <label for="player-white">Nombre de blancas</label>
+            <input id="player-white" maxlength="18" value="Jugador 1" autocomplete="off">
+          </div>
+          <div class="field" id="black-name-field">
+            <label for="player-black">Nombre de negras</label>
+            <input id="player-black" maxlength="18" value="PC" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Duración</label>
+          <div class="choice-grid two" id="time-mode">
+            <button class="choice selected" data-value="infinite">Tiempo infinito</button>
+            <button class="choice" data-value="timed">Con tiempo</button>
+          </div>
+        </div>
+        <div class="field hidden" id="time-options">
+          <label for="minutes">Tiempo por jugador</label>
+          <select id="minutes">
+            <option value="1">1 minuto</option><option value="3">3 minutos</option>
+            <option value="5" selected>5 minutos</option><option value="10">10 minutos</option>
+            <option value="15">15 minutos</option><option value="30">30 minutos</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label">Color de tus piezas</label>
+          <div class="choice-grid three" id="color-choice">
+            <button class="choice selected" data-value="white">Blancas</button>
+            <button class="choice" data-value="black">Negras</button>
+            <button class="choice" data-value="random">Aleatorio</button>
+          </div>
+        </div>
+        <button class="main-button start-button" id="start-game">Empezar partida <span>→</span></button>
+      </div>
+    </section>
+
+    <section id="game" class="screen game-screen hidden">
+      <header class="game-header">
+        <button class="back-link" id="quit-game">← Salir</button>
+        <div class="game-brand">♜ Ajedrez <b>Web</b></div>
+        <button class="icon-button" id="flip-board" title="Girar tablero">⟳</button>
+      </header>
+      <div class="game-layout">
+        <section class="board-column">
+          <div class="player-strip" id="black-strip">
+            <div class="avatar">♟</div><div class="player-info"><strong id="black-display">PC</strong><span>NEGRAS</span></div>
+            <div class="clock" id="black-clock">∞</div>
+          </div>
+          <div id="board" class="board" role="group" aria-label="Tablero de ajedrez"></div>
+          <div class="player-strip" id="white-strip">
+            <div class="avatar">♙</div><div class="player-info"><strong id="white-display">Jugador 1</strong><span>BLANCAS</span></div>
+            <div class="clock" id="white-clock">∞</div>
+          </div>
+        </section>
+        <aside class="game-sidebar">
+          <div class="status-card"><p class="eyebrow">ESTADO DE PARTIDA</p><h2 id="game-status">Blancas mueven</h2><p id="game-substatus">Selecciona una pieza para comenzar.</p></div>
+          <div class="moves-card"><div class="card-heading"><h3>Movimientos</h3><span id="move-count">0</span></div><ol id="move-list" class="move-list"></ol></div>
+          <div class="game-controls">
+            <button class="secondary-button" id="undo-move">↶ Deshacer</button>
+            <button class="secondary-button" id="restart-game">↻ Reiniciar</button>
+            <button class="secondary-button full" id="draw-game">Ofrecer tablas</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div id="promotion" class="modal hidden" role="dialog" aria-modal="true" aria-label="Elegir promoción">
+    <div class="modal-card"><p class="eyebrow">PROMOCIÓN</p><h2>Elige una pieza</h2><div id="promotion-choices" class="promotion-choices"></div></div>
+  </div>
+  <div id="result" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card"><p class="eyebrow">PARTIDA FINALIZADA</p><h2 id="result-title">Resultado</h2><p id="result-message"></p><div class="modal-actions"><button class="main-button" id="play-again">Volver a jugar</button><button class="secondary-button" id="result-home">Menú principal</button></div></div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script src="js/app.js"></script>
+  <script type="module" src="js/firebase-init.js"></script>
+</body>
+</html>

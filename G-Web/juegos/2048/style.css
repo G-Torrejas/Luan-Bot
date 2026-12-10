@@ -1,0 +1,136 @@
+body {
+  margin: 0;
+  padding: 10px;
+  background: #1b211b;
+  color: #e8efe3;
+  font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+  -webkit-user-select: none;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+}
+
+[hidden] { display: none !important; }
+
+.volver {
+  align-self: flex-start;
+  color: #6fd44f;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* Marcadores y botón de reiniciar */
+#hud {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#hud div, button {
+  background: #2a332a;
+  color: #e8efe3;
+  border: 2px solid #46513f;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 16px;
+}
+
+button {
+  font-family: inherit;
+  font-weight: 700;
+  border-color: #6fd44f;
+  cursor: pointer;
+}
+
+button:active { filter: brightness(1.4); }
+
+/* Tablero */
+#caja {
+  position: relative;
+  width: min(92vw, 420px);
+  aspect-ratio: 1;
+}
+
+#tab {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background: #36422c;
+  border: 2px solid #46513f;
+  border-radius: 14px;
+  padding: 2.5cqw;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 2.5cqw;
+  container-type: inline-size;
+  touch-action: none;   /* deslizar no mueve la página */
+}
+
+.c {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #2a332a;
+  font-weight: 800;
+  font-size: 11cqw;
+  color: #1b211b;
+}
+
+/* Colores según el número */
+.v2    { background: #e8efe3; }
+.v4    { background: #d6e0ce; }
+.v8    { background: #f4c27a; }
+.v16   { background: #f1a24d; }
+.v32   { background: #ef8247; color: #fff; }
+.v64   { background: #e8553e; color: #fff; }
+.v128  { background: #f2d65c; font-size: 9cqw; }
+.v256  { background: #ecd048; font-size: 9cqw; }
+.v512  { background: #e5c733; font-size: 9cqw; }
+.v1024 { background: #dcc01f; font-size: 7cqw; }
+.v2048 { background: #6fd44f; font-size: 7cqw; }
+.vmax  { background: #1b211b; color: #6fd44f; border: 3px solid #6fd44f; font-size: 7cqw; }
+
+.nueva { animation: aparece .18s ease-out; }
+.unida { animation: pop .18s ease-out; }
+
+@keyframes aparece { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes pop { 50% { transform: scale(1.15); } }
+
+/* Mensaje de fin o de victoria */
+#velo {
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 33, 27, .88);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+#velo h2 { margin: 0; font-size: 30px; color: #6fd44f; }
+#velo p { margin: 0; }
+.botones { display: flex; gap: 8px; margin-top: 8px; }
+
+#hint {
+  margin: 0;
+  font-size: 13px;
+  opacity: .75;
+  text-align: center;
+}
+
+/* En computador: tablero más grande */
+@media (hover: hover) and (pointer: fine) {
+  #caja { width: min(78vh, 560px); }
+  #hint { font-size: 15px; opacity: .85; }
+}

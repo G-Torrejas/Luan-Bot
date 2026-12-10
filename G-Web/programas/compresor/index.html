@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1b211b">
+  <title>Comprimir imágenes | G-Web</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="home-link" href="../../index.html">← Página principal</a>
+    <div class="brand"><span class="brand-mark">G</span><span>G-Web <small>Programas</small></span></div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">HERRAMIENTA DE IMÁGENES</p>
+      <h1>Comprimir imágenes</h1>
+      <p>Reduce el tamaño de tus imágenes ajustando la calidad y las dimensiones.</p>
+    </section>
+
+    <section class="panel">
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <span class="upload-icon">＋</span>
+        <strong>Selecciona o arrastra tus imágenes aquí</strong>
+        <span>JPG, PNG o WebP · Puedes seleccionar varias</span>
+        <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+      </label>
+
+      <div class="settings">
+        <div class="setting">
+          <label for="format">Formato de salida</label>
+          <select id="format">
+            <option value="image/webp">WebP (recomendado)</option>
+            <option value="image/jpeg">JPG</option>
+            <option value="image/png">PNG (sin pérdida de calidad)</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label for="quality">Calidad: <b id="qualityValue">75%</b></label>
+          <input id="quality" type="range" min="10" max="100" value="75">
+          <div class="range-labels"><span>Menor tamaño</span><span>Mayor calidad</span></div>
+        </div>
+        <div class="setting">
+          <label for="maxWidth">Ancho máximo (px)</label>
+          <input id="maxWidth" type="number" min="1" placeholder="Sin cambiar">
+        </div>
+        <div class="setting">
+          <label for="maxHeight">Alto máximo (px)</label>
+          <input id="maxHeight" type="number" min="1" placeholder="Sin cambiar">
+        </div>
+      </div>
+      <p class="hint">Las proporciones se mantienen al cambiar las dimensiones. PNG no utiliza el ajuste de calidad.</p>
+      <div class="actions">
+        <button class="primary" id="compressBtn" disabled>Comprimir imágenes</button>
+        <button class="secondary" id="clearBtn" disabled>Limpiar</button>
+      </div>
+      <p class="privacy">🔒 Tus imágenes se procesan localmente en este dispositivo. No se envían a Internet.</p>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <div class="results-head">
+        <div><h2>Resultados</h2><p id="summary"></p></div>
+        <button class="secondary" id="downloadAll" disabled>Descargar todas</button>
+      </div>
+      <div id="resultList" class="result-list"></div>
+    </section>
+    <p class="footer">G-Web · Herramienta gratuita de compresión</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

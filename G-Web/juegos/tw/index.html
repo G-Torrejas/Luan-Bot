@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b211b">
+<title>Tank Warfare · G-Web</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="../../index.html" class="brand">G-Web <span> / </span> Juegos</a>
+  <a href="../../index.html" class="exit-page">← Volver a G-Web</a>
+</header>
+<main id="app">
+  <section id="menu" class="screen">
+    <div class="menu-copy">
+      <div class="eyebrow">G-WEB ARCADE</div>
+      <h1>TANK <b>WARFARE</b></h1>
+      <p>Combate, sobrevive y conquista el campo de batalla.</p>
+      <div class="menu-buttons">
+        <button id="botMode" class="primary">Modo Bot</button>
+        <button id="localMode">Multijugador local</button>
+        <button id="settingsOpen">Configuración</button>
+        <a class="home-btn" href="../../index.html">← Volver a G-Web</a>
+      </div>
+      <small>Multijugador local · Sin conexión a Internet</small>
+    </div>
+    <div class="demo-wrap">
+      <div class="demo-label"><i></i> DEMOSTRACIÓN</div>
+      <canvas id="demoCanvas" width="520" height="360"></canvas>
+    </div>
+  </section>
+
+  <section id="setup" class="screen hidden">
+    <button class="back" data-back>← Menú</button>
+    <h2 id="setupTitle">Preparar partida</h2>
+    <div class="setup-card">
+      <label>Modo de juego
+        <select id="gameMode">
+          <option value="survival">Supervivencia · último tanque en pie</option>
+          <option value="score">Puntuación · primero en llegar a 20</option>
+        </select>
+      </label>
+      <label id="mapLabel">Mapa
+        <select id="mapSelect"></select>
+      </label>
+      <div id="localPlayers" class="hidden">
+        <label>Jugadores humanos
+          <select id="playerCount">
+            <option value="2">2 jugadores</option><option value="3">3 jugadores</option><option value="4">4 jugadores</option>
+          </select>
+        </label>
+        <p class="muted">En esta modalidad solo participan los jugadores humanos seleccionados.</p>
+      </div>
+      <button id="startGame" class="primary wide">Aceptar y comenzar</button>
+    </div>
+  </section>
+
+  <section id="settings" class="screen hidden">
+    <button class="back" data-back>← Menú</button>
+    <h2>Configuración</h2>
+    <div class="setup-card">
+      <p class="muted">Personaliza los nombres, colores y teclas de cada jugador.</p>
+      <div id="playerSettings"></div>
+      <button id="saveSettings" class="primary wide">Guardar cambios</button>
+    </div>
+  </section>
+
+  <section id="gameScreen" class="hidden">
+    <div id="gameHud">
+      <div><strong id="matchName">SUPERVIVENCIA</strong><span id="mapName">Mapa 1</span></div>
+      <div id="scoreboard"></div>
+      <button id="pauseBtn" aria-label="Abrir submenú">☰</button>
+    </div>
+    <div id="arenaWrap"><canvas id="gameCanvas" width="900" height="620"></canvas></div>
+    <div id="mobileControls">
+      <div class="move-pad">
+        <button data-control="up">▲</button>
+        <div><button data-control="left">◀</button><button data-control="down">▼</button><button data-control="right">▶</button></div>
+      </div>
+      <button class="fire" data-control="fire">DISPARAR</button>
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+    </div>
+    <p class="control-hint">PC: controles configurables por jugador · Esc para menú</p>
+  </section>
+</main>
+
+<div id="pauseOverlay" class="overlay hidden">
+  <div class="dialog">
+    <h2>Submenú</h2>
+    <button id="resumeBtn" class="primary">Continuar</button>
+    <button id="changeControlsBtn">Cambiar controles</button>
+    <button id="restartBtn">Reiniciar partida</button>
+    <button id="quitBtn" class="danger">Salir al menú</button>
+  </div>
+</div>
+<div id="controlOverlay" class="overlay hidden">
+  <div class="dialog">
+    <h2>Controles de partida</h2>
+    <p class="muted">Los controles se pueden editar en Configuración.</p>
+    <div id="quickControls"></div>
+    <button id="closeControls" class="primary">Volver al juego</button>
+  </div>
+</div>
+<div id="resultOverlay" class="overlay hidden">
+  <div class="dialog">
+    <h2 id="resultTitle">¡Fin de partida!</h2>
+    <p id="resultText"></p>
+    <button id="playAgain" class="primary">Jugar otra vez</button>
+    <button id="resultMenu">Volver al menú</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

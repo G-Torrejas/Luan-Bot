@@ -1,0 +1,10 @@
+CORRECCIÓN DE REGLAS Y ASIENTOS DE SALA
+
+1. Reemplaza js/firebase-init.js por el incluido en este ZIP.
+2. En Firebase Console > Realtime Database > Reglas, reemplaza TODO el contenido por firebase-database-rules.json.
+3. Pulsa Publicar.
+4. Sube js/firebase-init.js a Netlify y prueba con dos dispositivos.
+
+Corrección: se eliminó numChildren(), que provocaba el error de validación. Las plazas se representan como seat1-seat4 para que las reglas puedan limitar la sala a 2 jugadores en 1vs1 y 4 en 2vs2. seat1 corresponde al anfitrión.
+
+No habilites reglas públicas.

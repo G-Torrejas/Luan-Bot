@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Editor de circuitos · G-Games</title>
+  <link rel="icon" type="image/svg+xml" href="../../imagenes/cubo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="volver" href="../../index.html">← Mis juegos</a>
+  <h1>⚡ Editor de circuitos</h1>
+
+  <main class="editor">
+    <aside class="panel-lateral">
+      <section class="bloque">
+        <h2>Componentes</h2>
+        <div class="fila" id="cats"></div>
+        <div class="fila" id="pal"></div>
+      </section>
+      <section class="bloque" id="panel-seleccion">
+        <h2>Propiedades</h2>
+        <div id="info" hidden></div>
+        <div class="fila" id="bar" hidden>
+          <input id="lab" maxlength="10" aria-label="Nombre del componente" placeholder="Nombre">
+          <input id="val" type="number" step="any" min="0" aria-label="Valor">
+          <span id="uni"></span>
+          <button id="acc"></button>
+          <button id="rot">⟳ Rotar</button>
+          <button id="del">🗑 Borrar</button>
+        </div>
+      </section>
+      <section class="bloque exportacion">
+        <h2>Guardar imagen</h2>
+        <label for="fondo-export">Fondo de imagen</label>
+        <select id="fondo-export">
+          <option value="blanco">Blanco</option>
+          <option value="negro">Negro</option>
+        </select>
+        <label class="check-export"><input id="incluir-valores" type="checkbox" checked> Incluir valores y mediciones</label>
+        <button id="descargar-jpg" class="principal">Descargar JPG</button>
+      </section>
+    </aside>
+    <section class="zona-trabajo">
+      <div class="encabezado-lienzo"><div><h2>Área de trabajo</h2><p>Arrastra componentes y conecta sus terminales.</p></div><button id="clr">Limpiar todo</button></div>
+      <svg id="sv" viewBox="0 0 480 640" role="img" aria-label="Lienzo del circuito">
+        <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="1.2" fill="var(--grid)"/></pattern></defs>
+        <rect class="fondo-lienzo" width="480" height="640" fill="url(#g)"/>
+        <g id="L"></g>
+      </svg>
+      <p id="estado" aria-live="polite"></p>
+      <p id="hint">Toca un símbolo para agregarlo. Arrástralo para moverlo. Para conectar, arrastra desde un punto verde hasta otro punto verde. Los símbolos son didácticos y simplificados.</p>
+    </section>
+  </main>
+
+
+  <script src="simbolos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

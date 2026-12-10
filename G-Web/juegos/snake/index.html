@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Snake · G-Games</title>
+  <link rel="icon" type="image/svg+xml" href="../../imagenes/cubo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="volver" href="../../index.html">← Mis juegos</a>
+
+  <div id="hud">
+    <div>🍎 <span id="sc">0</span></div>
+    <div>🏆 <span id="bs">0</span></div>
+  </div>
+
+  <canvas id="cv" width="400" height="400"></canvas>
+
+  <!-- Botones: solo se ven en celular o tablet -->
+  <div id="pad">
+    <button id="up" aria-label="Arriba">▲</button>
+    <button id="lf" aria-label="Izquierda">◀</button>
+    <button id="dn" aria-label="Abajo">▼</button>
+    <button id="rt" aria-label="Derecha">▶</button>
+  </div>
+
+  <p id="hint"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>
